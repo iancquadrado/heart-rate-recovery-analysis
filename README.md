@@ -1,13 +1,15 @@
 # Heart Rate Recovery Kinetics
 ### Reliability, validity and wearable signal robustness
 
+**[Open the interactive demo](https://iancquadrado.github.io/heart-rate-recovery-analysis/results/explorer.html#en)** · [Abrir em português](https://iancquadrado.github.io/heart-rate-recovery-analysis/results/explorer.html#pt)
+
 **The same simulated recovery yielded a fitted time constant of 29.9 s over two minutes and 45.7 s over five minutes.** The signal had a fast and a slow component. Fitting just one exponential made the estimate depend on how much of the slow component the model could see.
 
 ![Paired fits of two-rate records show a longer fitted time constant and a shorter estimated delay with a longer window](results/two_rate.png)
 
-[Explore the simulations](results/explorer.html) · [Summary data](results/summary.csv) · [Methods](docs/methods.md) · [Study plan](docs/study-plan.md) · [Evidence review](docs/evidence.md)
+[Summary data](results/summary.csv) · [Methods](docs/methods.md) · [Study plan](docs/study-plan.md) · [Evidence review](docs/evidence.md)
 
-Download the HTML file and open it locally in a browser. It includes English and Portuguese views, all 123 conditions and a plot of the residuals. The main chart shows one example. The two tables below the controls report the fixed sensitivity experiments.
+Explore 123 simulated conditions directly in your browser. Start with a true τ of 45 s and a 5 s delay, then change the recording window from 120 s to 60 s. Compare the mean absolute error for both models and switch to **Residuals** to see where each fit departs from the observations. The two tables below the controls show separate experiments with fixed settings.
 
 > **Scope**  
 > All observations are synthetic heart rates in beats per minute. This project has yet to establish test–retest reliability in people, agreement with ECG or predictive value for performance. It makes no clinical or device-specific claims.
