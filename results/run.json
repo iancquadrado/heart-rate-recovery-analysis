@@ -1,0 +1,12 @@
+{
+  "seed": 2026,
+  "repeats": 100,
+  "cases": 123,
+  "traces": 12300,
+  "attempted_fits": 24600,
+  "failures": 0,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8"
+}

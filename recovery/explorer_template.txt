@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart rate recovery · Ian Caetano Quadrado</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#132d43;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;--muted:#4d6376;--line:#dce4e8;--green:#00736b;--orange:#b84320}main{max-width:1150px;width:94%;margin:auto;padding:24px 0 32px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #cdd9dc}header strong,.tag{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:750;color:var(--green)}button,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #c5d3db;border-radius:7px;min-height:39px;padding:6px 12px;font-weight:550}button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid #60c6bd}h1{font-size:clamp(26px,3.2vw,39px);letter-spacing:-.04em;line-height:1.18;margin:21px 0 7px}h2{font-size:19px;letter-spacing:-.02em;line-height:1.3;margin:3px 0 7px}p{margin:0;color:var(--muted)}small{color:var(--muted);font-size:13px}form{display:grid;grid-template-columns:1.9fr 1fr 1.1fr 1fr auto;gap:14px;align-items:end;margin:20px 0 15px}label{min-width:0;font-weight:600;color:var(--muted);font-size:13px}select{min-width:0;max-width:100%;width:100%;margin-top:5px;color:#132d43;font-size:15px}select:disabled{color:#627283;background:#ecf0f1;cursor:default}#reset{color:#00655d;background:transparent;border-color:#9cbbb6}
+article,aside,details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px}section{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(325px,1fr);gap:15px}.legend{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px;justify-content:center;padding:6px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:17px;border-bottom:3px solid var(--green)}.legend span:nth-child(1) i{border-bottom:2px dashed #19334a}.legend span:nth-child(2) i{width:7px;height:7px;background:#95a9ba;border:0;border-radius:50%}.legend span:nth-child(3) i{border-color:var(--orange)}.chart{display:block;width:100%;margin:0 auto}
+#view button{font-size:12px;padding:5px 8px;min-height:30px}#view [aria-pressed=true]{background:#19354c;border-color:#19354c;color:white}#chartLegend{margin-top:12px}#stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 8px}#stats div{border-left:3px solid;padding-left:11px;font-size:13px;font-weight:600}#stats b{display:block;font-size:clamp(20px,2.4vw,31px);letter-spacing:-.04em;line-height:1.3}.a{color:var(--orange)}.b{color:var(--green)}table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}td,th{font-weight:500;text-align:right;padding:7px 0 7px 5px;border-bottom:1px solid #e8eef1}td:first-child,th:first-child{text-align:left;padding-left:0;color:var(--muted)}.note{font-size:13px;color:var(--muted)}#compare{border-radius:7px;background:#eef5f6;padding:11px 13px;color:#18384f;font-size:13px}.alert{margin-top:12px;font-size:13px;padding-left:11px;border-left:2px solid #ce6d1e;color:#82451c}details{padding:14px 20px;margin:15px 0;font-size:14px}summary{font-weight:650;cursor:pointer}details p{margin-top:10px;max-width:100ch}footer{font-size:12px;color:var(--muted)}#case{margin:0 0 15px;font-size:13px}#caption{text-align:center;font-size:13px;margin-top:8px}.source{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}#lang{font-size:13px}
+@media(max-width:900px){section{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}#reset{grid-column:span 2}#stats b{font-size:28px}article,aside{padding:18px}.chart{max-width:660px}}
+@media(max-width:520px){main{width:93%;padding-top:14px}h2{font-size:17px}article,aside{padding:14px}.row{gap:4px}form{gap:9px}form label:first-child{grid-column:span 2}#reset{grid-column:auto}select{font-size:14px;padding:6px}header strong{letter-spacing:.06em;font-size:10px}.legend{gap:5px 11px}#chartLegend{margin-top:4px}footer{gap:3px}}
+#fixed{margin:16px 0;padding:20px}
+#fixed h2{font-size:20px}#fixed .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fixed th,#fixed td{padding:8px 4px;font-size:14px}
+#fixed .scroll{overflow-x:auto}
+#fixed .scroll table{min-width:330px}
+#fixed .intro{margin-bottom:15px;color:var(--muted);font-size:14px}
+#fixed .em{font-weight:700;color:var(--green)}
+#fixed .cols .note{max-width:60ch}
+#fixed .line{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+@media(max-width:850px){#fixed .cols{grid-template-columns:1fr;gap:18px}#fixed{padding:15px}#fixed td,#fixed th{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong data-en="HRR   /   Synthetic signals" data-pt="HRR   /   Sinais sintéticos"></strong><button id="lang" type="button"></button></header>
+<h1 data-en="Can sensor delay change the estimated recovery time?" data-pt="O atraso do sensor muda a estimativa de recuperação?"></h1>
+<p data-en="Keep the underlying heart rate curve fixed and compare two ways of fitting the same observations." data-pt="Mantenha a mesma curva de frequência cardíaca e compare duas formas de ajustar os dados observados."></p>
+<form>
+<label><span data-en="Experiment" data-pt="Experimento"></span><select id="scenario"></select></label>
+<label><span data-en="True τ" data-pt="τ verdadeiro"></span><select id="tau"><option value="25">25 s</option><option value="45" selected>45 s</option><option value="80">80 s</option></select></label>
+<label><span data-en="Recording window" data-pt="Janela de registro"></span><select id="dur"></select></label>
+<label><span data-en="Added delay" data-pt="Atraso inserido"></span><select id="lag"></select></label>
+<button type="button" id="reset" data-en="Reset" data-pt="Reiniciar"></button>
+</form>
+<p id="case"></p>
+<section>
+<article>
+<div class="row"><div><div class="tag" id="seed"></div><h2 id="trace"></h2></div>
+<div id="view"><button id="hr" aria-pressed="true" data-en="Heart rate" data-pt="FC"></button>
+<button id="res" aria-pressed="false" data-en="Residuals" data-pt="Resíduos"></button></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" class="chart" id="graph"></svg>
+<div id="chartLegend" class="legend"><span><i></i><span data-en="True curve" data-pt="Curva original"></span></span><span><i></i><span data-en="Observed" data-pt="Sinal observado"></span></span><span><i></i><span data-en="Simple" data-pt="Simples"></span></span><span><i></i><span data-en="With delay" data-pt="Com atraso"></span></span></div>
+<p id="caption"></p>
+</article>
+<aside aria-live="polite">
+<div class="tag" id="trials"></div><h2 data-en="Mean absolute error in τ" data-pt="Erro absoluto médio de τ"></h2>
+<div id="stats"></div>
+<div id="compare"></div>
+<table><thead><tr><th data-en="Across trials" data-pt="Simulações"></th><th class="a" data-en="Simple" data-pt="Simples"></th><th class="b" data-en="With delay" data-pt="Com atraso"></th></tr></thead><tbody id="body"></tbody></table>
+<p class="note" id="hrr"></p><p class="alert" id="warning"></p>
+</aside>
+</section>
+<article id="fixed">
+<div class="tag" data-en="Separate experiments · Fixed settings" data-pt="Experimentos separados · Condições fixas"></div>
+<h2 data-en="How the measurement changes with the analysis window" data-pt="Como a janela de análise altera a estimativa"></h2>
+<p class="intro" id="fixednote"></p>
+<div class="cols">
+<div><strong data-en="Two rates fitted with a single τ" data-pt="Duas velocidades resumidas por um único τ"></strong>
+<div class="scroll"><table id="pairs"></table></div>
+<p class="note" data-en="First row uses the simple model without a sensor delay. Second row uses the model with delay after adding 5 s. The same early observations appear in both windows." data-pt="A primeira linha usa o modelo simples sem atraso no sinal. A segunda usa o modelo com atraso após inserir 5 s no sinal. As duas janelas compartilham os mesmos 120 s iniciais."></p>
+</div>
+<div><strong data-en="One rate · Change from baseline" data-pt="Uma velocidade · Variação em relação à referência"></strong>
+<div class="scroll"><table id="effects"></table></div>
+<p class="note" id="fixedhr"></p>
+</div></div>
+<p class="note line" data-en="The two-rate signal has no single true τ. The one-rate signal matches the delayed model under a pure shift. The HRR60 calculation uses the original timestamps, so this comparison cannot establish superiority." data-pt="A curva com duas velocidades não tem um único τ verdadeiro. Com uma velocidade e atraso puro, o modelo com atraso corresponde ao gerador. O HRR60 usa os tempos originais. Essa comparação não demonstra superioridade."></p>
+</article>
+<details><summary data-en="How to read the results" data-pt="Como interpretar os resultados"></summary>
+<p data-en="τ is the time for 63.2% of the modeled decrease to occur after the decline starts. The simple model starts falling at exercise cessation. The second model estimates a plateau before the decline. Both fit amplitude and asymptote." data-pt="τ é o tempo que leva para ocorrer 63,2% da queda prevista, contado a partir do início da queda. O modelo simples começa a cair ao fim do esforço. O segundo estima o tempo de platô. Ambos ajustam a amplitude e a assíntota."></p>
+<p data-en="This offline view displays Python results. The chart uses the first trial, while the table summarizes all trials for the selected condition. Each trial uses the same random draws across conditions. Residuals equal observations minus fitted values." data-pt="Esta página exibe resultados já calculados em Python. O gráfico mostra a primeira simulação. A tabela resume todas as repetições da condição escolhida. As condições compartilham os mesmos sorteios de ruído em cada repetição. Resíduo é o valor observado menos o ajustado."></p>
+<p data-en="The ±10% band is a descriptive tolerance. The central 95% range gives empirical percentiles, not a confidence interval. A high absolute local correlation between τ and the asymptote signals difficulty separating the parameters. An estimate at a limit can occur naturally at zero delay." data-pt="A faixa de ±10% é apenas descritiva. O intervalo central de 95% mostra os percentis das estimativas. Uma correlação local absoluta alta entre τ e a assíntota indica dificuldade para separar os parâmetros. Com atraso nulo, é possível que a estimativa encoste naturalmente no limite de zero."></p>
+<p data-en="The last rows count approximate 95% intervals and those containing the true τ. Estimates at a bound are kept for errors but receive no interval. Smoothing can produce correlated residuals and poor coverage." data-pt="As últimas linhas mostram quantos intervalos aproximados de 95% foram gerados e quantos incluíram o τ verdadeiro. Ajustes no limite entram no cálculo do erro, mas ficam sem intervalo. A suavização pode correlacionar os resíduos e reduzir a cobertura."></p>
+<p data-en="HRR60 is the observed drop from 0 to 60 s. Bias is relative to the undistorted, noiseless drop, using only exact endpoints. Device-like artifacts are applied to simulated heart rates. No watch, person or diagnosis was evaluated." data-pt="HRR60 é a queda observada entre 0 e 60 s. O viés usa como referência a queda original sem ruído e exige as duas medidas exatas. Os artefatos são aplicados à FC simulada. Nenhum relógio, participante ou diagnóstico foi avaliado."></p>
+</details>
+<footer><span>Ian Caetano Quadrado, PhD · Heart Rate Recovery Kinetics</span><span id="footer"></span></footer>
+</main>
+<script>
+const db=__DATA__;
+const $=id=>document.getElementById(id);
+let pt=(location.hash==='#pt'||(!location.hash&&navigator.language.startsWith('pt'))),res=false;
+const tr=(en,br)=>pt?br:en;
+const num=(v,d=2)=>v==null?'—':v.toFixed(d).replace('.',pt?',':'.');
+const sets=[
+['window','Delay and duration','Atraso e duração'],['step-2','One sample every 2 s','Uma amostra a cada 2 s'],['step-5','One sample every 5 s','Uma amostra a cada 5 s'],['step-10','One sample every 10 s','Uma amostra a cada 10 s'],
+['missing-0.05','5% dropout','5% de perdas'],['missing-0.1','10% dropout','10% de perdas'],['missing-0.2','20% dropout','20% de perdas'],
+['noise-1','Noise SD 1 bpm','Ruído com DP de 1 bpm'],['noise-4','Noise SD 4 bpm','Ruído com DP de 4 bpm'],['smooth-5','5 s moving average','Média móvel de 5 s'],['smooth-11','11 s moving average','Média móvel de 11 s'],['combined','Combined artifacts','Artefatos combinados']];
+function init(){
+ document.documentElement.lang=pt?'pt-BR':'en';
+ for(const el of document.querySelectorAll('[data-en]'))el.textContent=pt?el.dataset.pt:el.dataset.en;
+ $('lang').textContent=tr('Português','English');
+ let last=$('scenario').value||'window';
+ $('scenario').replaceChildren(...sets.map(([id,en,br])=>new Option(tr(en,br),id)));
+ $('scenario').value=last;
+ $('footer').textContent=db.meta.cases+tr(' scenarios · Synthetic data only',' cenários · Apenas dados sintéticos');
+ fixedResults();
+ render();
+}
+function fixedResults(){
+ const n=db.meta.repeats;
+ $('fixednote').textContent=tr('These tables use fixed conditions and do not change with the controls. Each condition has ','As tabelas a seguir usam condições fixas, independentes dos controles acima. Cada condição tem ')+n+tr(' trials. The two-rate signal combines 55% at 18 s and 45% at 105 s.',' simulações. A curva com duas componentes combina 55% com 18 s e 45% com 105 s.');
+ function makeTable(id,cols,rows){
+  $(id).innerHTML='<thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((x,i)=>'<td class="'+(i?'em':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ }
+ const pair=(lag,win,model)=>db.two.find(r=>+r.delay_s===lag&&+r.window_s===win&&r.model===model);
+ const windows=[120,300];
+ makeTable('pairs',[tr('Mean estimate','Estimativa média'),'120 s','300 s'],[
+  [tr('Fitted τ · 0 s lag','τ ajustado · sem atraso'),...windows.map(w=>num(+pair(0,w,'mono').tau_mean_s)+' s')],
+  [tr('Fitted lag · 5 s added','Atraso · 5 s inseridos'),...windows.map(w=>num(+pair(5,w,'delayed').delay_mean_s)+' s')]
+ ]);
+ const change=(lab,metric)=>db.changes.find(r=>r.scenario===lab&&r.metric===metric);
+ const fmt=r=>r.shift_pct_truth===''?'—':(+r.shift_pct_truth>0?'+':'')+num(+r.shift_pct_truth,1)+'%';
+ const names=[['window-300-lag-5','5 s'],['window-300-lag-15','15 s'],['combined',tr('Combined','Combinada')]];
+ makeTable('effects',[tr('Lag','Atraso'),tr('Simple τ','τ simples'),tr('τ + delay','τ c/ atraso'),'HRR60'],names.map(([lab,title])=>[title,...['mono','delayed','hrr60'].map(m=>fmt(change(lab,m)))]));
+ const hr=change('combined','hrr60');
+ $('fixedhr').textContent=tr('Difference between condition and baseline means, divided by the true value (45 s or 62.59 bpm). The window is 300 s. Combined HRR60 available in ','Diferença das médias entre a condição e o controle, dividida pelo valor verdadeiro (45 s ou 62,59 bpm). Janela de 300 s. HRR60 disponível na condição combinada em ')+hr.observed_n+'/'+n+tr(' trials.',' simulações.');
+}
+function chart(c,tau){
+ const svg=$('graph'),mobile=svg.clientWidth<460, W=mobile?385:640,H=mobile?300:328;
+ const x0=45,y0=32,x1=W-19,y1=H-46,T=c.duration;
+ const val=(t,p)=>p[0]+p[1]*Math.exp(-Math.max(0,t-(p[3]||0))/p[2]);
+ const ma=c.mono.params,da=c.delayed.params;
+ const lim=Math.max(2,Math.ceil(Math.max(...c.t.flatMap((t,i)=>[Math.abs(c.y[i]-val(t,ma)),Math.abs(c.y[i]-val(t,da))]))));
+ const max=res?lim:Math.max(185,Math.ceil(val(0,ma)/5)*5+5,Math.ceil(val(0,da)/5)*5+5),min=res?-lim:80;
+ const X=t=>x0+t/T*(x1-x0),Y=v=>y1-(v-min)/(max-min)*(y1-y0);
+ const text=(x,y,v,a='middle')=>'<text fill="#506678" x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="'+(mobile?13:14)+'">'+v+'</text>';
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.setAttribute('aria-label',$('trace').textContent);
+ let html=text(x0,y0-13,'bpm','start');
+ for(let v of (res?[-lim,-lim/2,0,lim/2,lim]:[80,100,120,140,160,180])){
+  html+='<line x1="'+x0+'" x2="'+x1+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#8199a9':'#dee7ed')+'"/>'+text(x0-8,Y(v)+5,num(v,Number.isInteger(v)?0:1),'end');
+ }
+ for(let i=0;i<=5;i++)html+=text(X(i*T/5),y1+20,i*T/5);
+ html+=text((x0+x1)/2,H-2,tr('Time after exercise (s)','Tempo após o exercício (s)'));
+ function line(xs,f,color,dash='',width=2.5){return '<path fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" d="'+xs.map((t,i)=>(i?'L':'M')+X(t).toFixed(2)+' '+Y(f(t,i)).toFixed(2)).join(' ')+'"/>'}
+ const xs=Array.from({length:401},(_,i)=>T*i/400);
+ if(!res){
+  html+=c.t.map((t,i)=>'<circle cx="'+X(t)+'" cy="'+Y(c.y[i])+'" r="2.6" fill="#8198a9" opacity=".66"/>').join('');
+  html+=line(xs,t=>90+85*Math.exp(-t/tau),'#19334a','5 4',2.5);
+ }
+ for(const [p,col,dash] of [[ma,'#bf4b24',''],[da,'#00736b','8 2']]){
+  html+=res?line(c.t,(t,i)=>c.y[i]-val(t,p),col,dash,1.7):line(xs,t=>val(t,p),col,dash,2.6);
+ }
+ svg.innerHTML=html;
+ for(const el of [...$('chartLegend').children].slice(0,2))el.style.display=res?'none':'inline-flex';
+ $('hr').setAttribute('aria-pressed',String(!res));$('res').setAttribute('aria-pressed',String(res));
+}
+function render(){
+ const tau=+$('tau').value, id=$('scenario').value, fixed=id!=='window';
+ $('dur').disabled=$('lag').disabled=fixed;
+ if(fixed){$('dur').value='300';$('lag').value=id==='combined'?'5':'0'}
+ const key=tau+'|'+(fixed?id:'window-'+$('dur').value+'-lag-'+$('lag').value);
+ const c=db.cases[key],a=c.mono,b=c.delayed;
+ const first=tr('Simple','Simples'),second=tr('With delay','Com atraso');
+ const ns=id.startsWith('noise')?id.split('-')[1]:2;
+ const s=id.startsWith('step')?id.split('-')[1]:id==='combined'?2:1;
+ const w=id.startsWith('smooth')?id.split('-')[1]:id==='combined'?5:1;
+ const drop=id.startsWith('missing')?Math.round(+id.split('-')[1]*100):id==='combined'?10:0;
+ $('case').textContent='175 → 90 bpm  ·  '+tr('Noise SD ','DP do ruído ')+ns+' bpm  ·  '+tr('Sample interval ','Amostragem a cada ')+s+' s  ·  '+tr('Trailing average ','Média móvel de ')+w+' s  ·  '+tr('Dropout ','Perdas de ')+drop+'%';
+ $('seed').textContent=tr('Example · Seed ','Exemplo · Semente ')+db.meta.seed;
+ $('trace').textContent=res?tr('Residuals of the two fits','Resíduos dos dois ajustes'):tr('Heart rate after exercise','Frequência cardíaca após o exercício');
+ $('trials').textContent=db.meta.repeats+tr(' paired simulations',' simulações pareadas');
+ $('caption').textContent=res?'RMSE  /  '+first+' '+num(a.rmse)+' bpm  ·  '+second+' '+num(b.rmse)+' bpm':tr('Fitted τ in this trial','τ ajustado neste exemplo')+'  /  '+first+' '+num(a.params[2])+' s  ·  '+second+' '+num(b.params[2])+' s';
+ $('stats').innerHTML='<div class="a">'+first+'<b>'+num(a.tau_mae_s)+' s</b></div><div class="b">'+second+'<b>'+num(b.tau_mae_s)+' s</b></div>';
+ const diff=a.tau_mae_s-b.tau_mae_s;
+ $('compare').textContent=Math.abs(diff)<.01?tr('The difference in mean absolute error is under 0.01 s.','A diferença de erro absoluto médio é inferior a 0,01 s.'):
+ tr('Estimating the delay '+(diff>0?'reduces':'increases')+' the mean absolute error by '+num(Math.abs(diff))+' s here.','Estimar o atraso '+(diff>0?'reduz':'aumenta')+' o erro absoluto médio em '+num(Math.abs(diff))+' s neste cenário.');
+ const rows=[[tr('Mean τ','Média de τ'),r=>num(r.tau_mean_s)+' s'],[tr('Central 95% (s)','95% centrais (s)'),r=>num(r.tau_p025_s,1)+'–'+num(r.tau_p975_s,1)],[tr('Within ±10%','Dentro de ±10%'),r=>num(r.within10_pct,0)+'%'],[tr('Fits at a limit','Ajustes no limite'),r=>r.at_bound_n],[tr('Median |r|, τ & HR∞','Mediana |r|, τ e FC∞'),r=>num(r.median_abs_corr,3)]];
+ rows.push([tr('Delay at zero','Atraso no limite zero'),r=>r===a?'—':r.delay_lower_n],
+           [tr('Asymptote at minimum','Assíntota no mínimo'),r=>r.hr_inf_lower_n],
+           [tr('95% CIs issued','ICs de 95% gerados'),r=>r.iid_intervals_n+'/'+db.meta.repeats],
+           [tr('CIs containing true τ','ICs com τ verdadeiro'),r=>r.iid_intervals_n?r.iid_covered_n+'/'+r.iid_intervals_n:'—']);
+ $('body').innerHTML=rows.map(([k,f])=>'<tr><td>'+k+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>').join('');
+ $('hrr').textContent=a.hrr60_n?tr('Observed HRR60 bias','Viés do HRR60 observado')+'  '+num(a.hrr60_bias_bpm)+' bpm ('+a.hrr60_n+'/'+db.meta.repeats+').':tr('HRR60 is unavailable for this window.','Esta janela não permite calcular o HRR60.');
+ const hard=Math.max(a.median_abs_corr,b.median_abs_corr)>.98;
+ $('warning').hidden=!hard;
+ $('warning').textContent=tr('The asymptote and τ are difficult to separate in this window.','Nesta janela é difícil estimar a assíntota e τ separadamente.');
+ chart(c,tau);
+}
+for(const t of [30,60,90,120,180,300])$('dur').add(new Option(t+' s',t));
+for(const t of [0,2,5,10,15])$('lag').add(new Option(t+' s',t));
+function defaults(){$('tau').value='45';$('scenario').value='window';$('dur').value='120';$('lag').value='5';res=false;init()}
+$('lang').onclick=()=>{pt=!pt;init()};
+$('reset').onclick=defaults;
+$('hr').onclick=()=>{res=false;render()};$('res').onclick=()=>{res=true;render()};
+for(const el of document.querySelectorAll('select'))el.onchange=render;
+window.addEventListener('resize',render);
+defaults();
+</script>
+</body>
+</html>
